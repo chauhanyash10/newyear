@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash ❤️ Akshita | New Year 2027</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:#fff4f2;
+  background:radial-gradient(circle at top,#54202e,#190b15 65%,#09060b);
+  overflow-x:hidden;
+}
+
+#progress{
+  position:fixed;top:0;left:0;height:4px;width:0;
+  background:linear-gradient(90deg,#d99a85,#ffe0b5);
+  z-index:1000;transition:.4s;
+}
+
+.stage{
+  display:none;min-height:100vh;width:100%;
+  padding:55px 18px 110px;
+  align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+}
+
+.stage.active{display:flex;animation:appear .8s ease}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.content{width:min(850px,100%);position:relative;z-index:2}
+
+h1{
+  font-size:clamp(2.2rem,7vw,4.5rem);
+  color:#f8c9b9;margin-bottom:18px;
+}
+
+h2{
+  font-size:clamp(1.7rem,5vw,2.7rem);
+  color:#f5c3ae;margin-bottom:18px;
+}
+
+p{
+  font-size:clamp(1rem,2.8vw,1.2rem);
+  line-height:1.8;color:#f8e5df;
+}
+
+.subtitle{
+  color:#d9b8b1;letter-spacing:2px;
+  margin-bottom:28px;
+}
+
+.card,.letter{
+  position:relative;padding:32px 25px;
+  margin:22px auto;max-width:760px;
+  border:1px solid #c98d78;
+  background:rgba(255,255,255,.055);
+  border-radius:20px;
+  box-shadow:0 12px 45px #0005;
+}
+
+.card:before,.letter:before{
+  content:"";position:absolute;inset:7px;
+  border:1px solid #e4b49c;
+  border-radius:14px;pointer-events:none;
+}
+
+button{
+  border:1px solid #e5b69f;border-radius:40px;
+  padding:13px 27px;margin:12px 6px;
+  color:#fff;
+  background:linear-gradient(135deg,#a94e5d,#6e263c);
+  font-size:1rem;cursor:pointer;transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 25px #e9a9a955;
+}
+
+.nav{
+  position:fixed;bottom:12px;left:0;width:100%;
+  z-index:50;text-align:center;
+}
+
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;margin:22px auto;max-width:680px;
+}
+
+.memory-grid img{
+  width:100%;height:clamp(160px,30vw,270px);
+  object-fit:cover;border-radius:14px;
+  border:2px solid #d7a18b;
+  box-shadow:0 8px 25px #0008;
+}
+
+.year-tag{
+  color:#e9b69e;letter-spacing:4px;
+  margin-bottom:12px;
+}
+
+.rose{
+  position:fixed;top:-35px;z-index:5;
+  pointer-events:none;animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(450deg);opacity:0}
+}
+
+.heart{
+  position:fixed;bottom:-30px;z-index:5;
+  pointer-events:none;animation:heartUp 5s linear forwards;
+}
+
+@keyframes heartUp{
+  to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+}
+
+.firework{
+  position:fixed;z-index:6;pointer-events:none;
+  animation:burst 1.7s ease-out forwards;
+}
+
+@keyframes burst{
+  0%{transform:scale(.2);opacity:1}
+  70%{transform:scale(1.5);opacity:1}
+  100%{transform:scale(2.2);opacity:0}
+}
+
+/* User-added photos for hug, kiss and cuddle scenes */
+.teddy-scene{
+  width:min(100%,520px);
+  margin:24px auto 22px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.teddy-photo{
+  display:block;
+  width:100%;
+  height:clamp(230px,42vw,390px);
+  object-fit:contain;
+  border:2px solid #d7a18b;
+  border-radius:18px;
+  padding:8px;
+  background:rgba(255,255,255,.04);
+  box-shadow:0 10px 30px #0008, 0 0 24px #e9a9a933;
+}
+
+.hug-message{
+  color:#f5c7b9;font-size:1.2rem;
+  margin:15px auto;line-height:1.8;
+}
+
+.final-icons{
+  font-size:clamp(2rem,8vw,4rem);
+  margin:25px 0;animation:glow 1.5s infinite alternate;
+}
+
+.final-photo{
+  width:100%;max-width:520px;
+  height:340px;object-fit:cover;
+  border-radius:18px;
+  border:3px double #e6b69d;
+  padding:5px;margin:20px auto;
+  display:block;box-shadow:0 10px 35px #0008;
+}
+
+.small{
+  font-size:.9rem;color:#cba9a4;margin-top:15px;
+}
+
+@media(max-width:520px){
+  .stage{padding:45px 14px 110px}
+  .card,.letter{padding:27px 18px}
+  .memory-grid{gap:9px}
+  button{padding:12px 20px}
+  .teddy-photo{height:280px}
+  .final-photo{height:260px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- PAGE 1: WELCOME -->
+<section class="stage active">
+<div class="content">
+<p class="subtitle">A LITTLE WORLD MADE JUST FOR YOU</p>
+<h1>Yash ❤️ Akshita</h1>
+
+<div class="card">
+<h2>Our Story Continues...</h2>
+<p>Some people make ordinary moments feel magical. You are that magic in my life.</p>
+<p style="margin-top:15px">This little surprise is for you, my favourite person. 💗</p>
+</div>
+
+<button onclick="next()">Open Our Story ✨</button>
+</div>
+</section>
+
+
+<!-- PAGE 2: ROSE -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">A ROSE FOR MY ROSE</p>
+<h1>For You, Akshita 🌹</h1>
+
+<div class="card">
+<p>Every rose reminds me of your beauty, every petal reminds me of your smile, and every moment reminds me how lucky I am to have you.</p>
+<p style="margin-top:18px;color:#f0bba9">A little rain of love, just for you. 🌹</p>
+</div>
+
+<p>Keep smiling, my favourite person. ❤️</p>
+</div>
+</section>
+
+
+<!-- PAGE 3: 2022 -->
+<section class="stage">
+<div class="content">
+<div class="year-tag">CHAPTER 01 · 2022</div>
+<h1>The Beginning ❤️</h1>
+
+<div class="card">
+<p>2022 — the year our story began. A simple beginning that slowly became one of the most beautiful parts of my life.</p>
+
+<div class="memory-grid">
+<img src="2022_1.jpg" alt="Our 2022 memory one">
+</div>
+
+<p>I remember this special journey reply bhi nhi Diya the naughty. 💕</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 4: 2023 -->
+<section class="stage">
+<div class="content">
+<div class="year-tag">CHAPTER 02 · 2023</div>
+<h1>Growing Together 🌷</h1>
+
+<div class="card">
+<p>29/05/2023 special day special feel first touch first date first selfy first bouquet.</p>
+
+<div class="memory-grid">
+<img src="2023_1.jpg" alt="Our 2023 memory one">
+</div>
+
+<p>jiska iss baniya ne hissab bhi liya tha, even the simplest days became beautiful. ❤️</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 5: 2024 -->
+<section class="stage">
+<div class="content">
+<div class="year-tag">CHAPTER 03 · 2024</div>
+<h1>Stronger Together 🫶</h1>
+
+<div class="card">
+<p>We learned, we laughed, we sometimes disagreed, but through it all our bond kept growing.</p>
+
+<div class="memory-grid">
+<img src="2024_1.jpg" alt="Our 2024 memory one">
+</div>
+
+<p>galti nikalne wali amma. 💗</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 6: 2025 -->
+<section class="stage">
+<div class="content">
+<div class="year-tag">CHAPTER 04 · 2025</div>
+<h1>Endless Memories ✨</h1>
+
+<div class="card">
+<p>Another year of us — our silly talks, cute moments, smiles and memories that I never want to forget.</p>
+
+<div class="memory-grid">
+<img src="2025_1.jpg" alt="Our 2025 memory one">
+</div>
+
+<p>aesthetic food se street wale pr Ana moollcchand ke paratha or chole bhature. ❤️</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 7: 2026 -->
+<section class="stage">
+<div class="content">
+<div class="year-tag">CHAPTER 05 · 2026</div>
+<h1>Still Choosing You 💍</h1>
+
+<div class="card">
+<p>mere khane pr nazar dalna 2 coffee nhi nhi mai bas 1 shipppppp hi piyungi but cute I love this pyar bhdta hai.</p>
+
+<div class="memory-grid">
+<img src="2026_1.jpg" alt="Our 2026 memory one">
+</div>
+
+<p>From 2022 to 2026, and through every year ahead — it's you. ❤️</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 8: LOVE LETTER -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">A LETTER FROM MY HEART</p>
+<h1>Dear Akshita 💌</h1>
+
+<div class="letter">
+<p>My love,</p>
+
+<p style="margin-top:16px">
+I don't know how to explain how much you mean to me.
+You have become such a beautiful part of my life
+that even the smallest things remind me of you.
+</p>
+
+<p style="margin-top:16px">
+Thank you for every smile, every laugh, every headache,
+every little fight that ends in love,
+and every memory we have created together.
+</p>
+
+<p style="margin-top:16px">
+one thing is true —
+I want to keep choosing you, understanding you,
+supporting you and loving you.
+</p>
+
+<p style="margin-top:20px">
+Forever yours,<br>
+<strong style="color:#f4bcae">Yash ❤️</strong>
+</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 9: BIG HUG -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">A LITTLE CUDDLE FOR YOU</p>
+<h1>Come Here, My Love! 🥹</h1>
+
+<div class="card">
+<div class="teddy-scene">
+<img src="hug.jpg" class="teddy-photo" alt="Add your hugging picture here">
+</div>
+
+<p class="hug-message">
+If I could be anywhere right now, I would be right there,
+giving you the biggest and tightest hug. 🤗
+</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 10: FOREHEAD KISS -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">ONE SOFT LITTLE MOMENT</p>
+<h1>A Kiss on Your Forehead 😘</h1>
+
+<div class="card">
+<div class="teddy-scene">
+<img src="kiss.jpg" class="teddy-photo" alt="Add your forehead kiss picture here">
+</div>
+
+<p class="hug-message">
+A gentle forehead kiss, a warm hug,
+and a thousand unspoken I love yous. 💗
+</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 11: FOREVER TOGETHER -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">JUST YOU AND ME</p>
+<h1>My Favourite Forever ❤️</h1>
+
+<div class="card">
+<div class="teddy-scene">
+<img src="cuddle.jpg" class="teddy-photo" alt="Add your cuddle picture here">
+</div>
+
+<p class="hug-message">
+No matter how many years pass,
+I hope we never stop being silly,
+caring, laughing and falling in love all over again.
+</p>
+
+<p style="margin-top:15px">
+One more hug before our new chapter begins. 🫂
+</p>
+</div>
+</div>
+</section>
+
+
+<!-- PAGE 12: FINAL NEW YEAR PAGE -->
+<section class="stage">
+<div class="content">
+<p class="subtitle">A NEW CHAPTER BEGINS</p>
+<h1>Happy New Year 2027! 🎉</h1>
+
+<div class="card">
+<h2>Yash ❤️ Akshita</h2>
+
+<img src="final.jpg"
+alt="Yash and Akshita - Our favourite memory"
+class="final-photo">
+
+<p>
+New year, new dreams, new memories —
+but the same person I want beside me.
+</p>
+
+<div class="final-icons">❤️ 🎆 ❤️ 🎇 ❤️</div>
+
+<p>
+May 2027 bring us more love, more happiness,
+more togetherness and countless reasons to smile.
+</p>
+
+<p style="margin-top:20px;color:#f3bba9">
+I love you, Akshita. Today, tomorrow and always. 💋
+</p>
+</div>
+
+<p class="small">
+Our story doesn't end here. It only gets more beautiful. ✨
+</p>
+
+<button onclick="restart()">Relive Our Story ↺</button>
+</div>
+</section>
+
+
+<!-- NAVIGATION -->
+<div class="nav">
+<button id="prevBtn" onclick="prev()" style="display:none">← Back</button>
+<button id="nextBtn" onclick="next()">Next ❤️</button>
+</div>
+
+
+<script>
+const stages=[...document.querySelectorAll('.stage')];
+
+let current=0;
+
+const progress=document.getElementById('progress');
+const prevBtn=document.getElementById('prevBtn');
+const nextBtn=document.getElementById('nextBtn');
+
+function showPage(){
+  stages.forEach((page,i)=>{
+    page.classList.toggle('active',i===current);
+  });
+
+  progress.style.width=((current+1)/stages.length*100)+'%';
+
+  prevBtn.style.display=current===0?'none':'inline-block';
+
+  nextBtn.style.display=
+    current===stages.length-1?'none':'inline-block';
+
+  nextBtn.textContent=
+    current===0?'Open Our Story ✨':'Next ❤️';
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function next(){
+  if(current<stages.length-1){
+    current++;
+    showPage();
+  }
+}
+
+function prev(){
+  if(current>0){
+    current--;
+    showPage();
+  }
+}
+
+function restart(){
+  current=0;
+  showPage();
+}
+
+function makeFloat(symbol,className){
+  const el=document.createElement('div');
+
+  el.className=className;
+  el.textContent=symbol;
+  el.style.left=Math.random()*96+'vw';
+  el.style.fontSize=(18+Math.random()*25)+'px';
+  el.style.animationDuration=(3+Math.random()*4)+'s';
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),7500);
+}
+
+function roseShower(){
+  for(let i=0;i<2;i++){
+    makeFloat('🌹','rose');
+  }
+}
+
+function heartRain(){
+  const hearts=['❤️','💗','💕','💖'];
+  const heart=hearts[Math.floor(Math.random()*hearts.length)];
+  makeFloat(heart,'heart');
+}
+
+function fireworks(){
+  const el=document.createElement('div');
+
+  el.className='firework';
+
+  const symbols=['🎆','🎇','✨','💥'];
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+  el.style.left=(10+Math.random()*80)+'vw';
+  el.style.top=(12+Math.random()*65)+'vh';
+  el.style.fontSize=(30+Math.random()*35)+'px';
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),1800);
+}
+
+/* ROSES ON PAGE 2, HEARTS AND FIREWORKS ON FINAL PAGE */
+setInterval(()=>{
+  if(current===1){
+    roseShower();
+  }
+
+  if(current===stages.length-1){
+    heartRain();
+
+    if(Math.random()>.35){
+      fireworks();
+    }
+  }
+},850);
+
+showPage();
+</script>
+
+</body>
+</html>
